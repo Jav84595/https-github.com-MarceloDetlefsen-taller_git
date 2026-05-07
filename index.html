@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Taller básico de Git y GitHub</title>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-badge">Workshop · Principiantes · ~1h</div>
+    <h1>Taller básico de <span>Git</span> y GitHub</h1>
+    <p>Aprende a guardar y compartir tu código como un profesional, desde cero.</p>
+
+    <div class="hero-goals">
+      <div class="hero-goal"><span class="goal-check">✓</span> Crear un proyecto con Git</div>
+      <div class="hero-goal"><span class="goal-check">✓</span> Guardar cambios con commits</div>
+      <div class="hero-goal"><span class="goal-check">✓</span> Subir tu proyecto a GitHub</div>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="section-group">
+
+      <!-- 1. ¿Para qué sirve? -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-icon">🤔</div>
+          <div class="card-title">¿Para qué sirve Git?</div>
+          <div class="card-tag">Concepto</div>
+        </div>
+        <div class="card-body">
+          <p>Git sirve para <strong>guardar versiones de tu trabajo</strong> de forma automática. ¿Te suena esto?</p>
+          <div class="analogy">
+            <strong>Sin Git, tu carpeta se ve así:</strong>
+            <div class="file-list">
+              <span class="file-chip">tarea_final.docx</span>
+              <span class="file-chip">tarea_final_v2.docx</span>
+              <span class="file-chip">tarea_final_ahora_si.docx</span>
+              <span class="file-chip">tarea_DEFINITIVO.docx</span>
+            </div>
+          </div>
+          <p class="muted">Con Git, todo eso desaparece. Git guarda el historial completo automáticamente, con fecha y descripción de cada cambio.</p>
+        </div>
+      </div>
+
+      <!-- 2. Instalación -->
+      <div class="card card-install">
+        <div class="card-header">
+          <div class="card-icon">📦</div>
+          <div class="card-title">Qué instalar antes de empezar</div>
+          <div class="card-tag">Windows</div>
+        </div>
+        <div class="card-body">
+          <p class="muted">Solo necesitas instalar dos cosas. Descárgalas e instálalas con las opciones por defecto.</p>
+          <div class="install-list">
+
+            <div class="install-item">
+              <div class="install-num">1</div>
+              <div class="install-info">
+                <div class="install-name">Git for Windows</div>
+                <div class="install-desc">Incluye <strong>Git Bash</strong>, la terminal que usaremos en el taller.</div>
+              </div>
+              <a class="install-btn" href="https://git-scm.com/download/win" target="_blank" rel="noopener">
+                Descargar →
+              </a>
+            </div>
+
+            <div class="install-item">
+              <div class="install-num">2</div>
+              <div class="install-info">
+                <div class="install-name">Visual Studio Code</div>
+                <div class="install-desc">Editor de código. Lo usaremos para editar archivos.</div>
+              </div>
+              <a class="install-btn" href="https://code.visualstudio.com/" target="_blank" rel="noopener">
+                Descargar →
+              </a>
+            </div>
+
+          </div>
+          <div class="callout" style="margin-top:16px;">
+            <span class="icon">✅</span>
+            <div>Para verificar que Git quedó instalado, abre <strong>Git Bash</strong> y escribe <code>git --version</code>. Si ves un número de versión, ¡listo!</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. Terminal -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-icon">💻</div>
+          <div class="card-title">Lo mínimo de terminal</div>
+          <div class="card-tag">Herramientas</div>
+        </div>
+        <div class="card-body">
+          <p>Usaremos <strong>Git Bash</strong>. Solo necesitas tres comandos para moverte:</p>
+          <div class="cmd-list">
+            <div class="cmd-row">
+              <span class="cmd-code">cd carpeta</span>
+              <span class="cmd-arrow">→</span>
+              <span class="cmd-desc">Entrar a una carpeta</span>
+            </div>
+            <div class="cmd-row">
+              <span class="cmd-code">ls</span>
+              <span class="cmd-arrow">→</span>
+              <span class="cmd-desc">Ver los archivos que hay</span>
+            </div>
+            <div class="cmd-row">
+              <span class="cmd-code">mkdir nombre</span>
+              <span class="cmd-arrow">→</span>
+              <span class="cmd-desc">Crear una carpeta nueva</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. Flujo -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-icon">🔁</div>
+          <div class="card-title">Flujo básico de Git</div>
+          <div class="card-tag">Núcleo</div>
+        </div>
+        <div class="card-body">
+          <div class="flow-steps">
+            <div class="flow-step">
+              <div class="flow-num">1</div>
+              <div class="flow-content">
+                <div class="flow-label">Cambias archivos</div>
+                <div class="flow-sub">Editas tu código normalmente.</div>
+              </div>
+            </div>
+            <div class="flow-step">
+              <div class="flow-num">2</div>
+              <div class="flow-content">
+                <div class="flow-label">Preparas los cambios</div>
+                <div class="flow-sub">Le dices a Git qué quieres guardar.</div>
+              </div>
+            </div>
+            <div class="flow-step">
+              <div class="flow-num">3</div>
+              <div class="flow-content">
+                <div class="flow-label">Guardas (commit)</div>
+                <div class="flow-sub">Git toma una "foto" del proyecto en ese momento.</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="code-block">
+            <div class="code-top">
+              <div class="code-dots"><span></span><span></span><span></span></div>
+              <span class="code-label">Git Bash</span>
+              <button class="copy-btn" data-code="git init&#10;git add .&#10;git commit -m &quot;primer commit&quot;">Copiar</button>
+            </div>
+            <pre><span class="cm"># 1. Iniciar el repositorio (solo una vez)</span>
+<span class="kw">git</span> init
+
+<span class="cm"># 2. Preparar todos los cambios</span>
+<span class="kw">git</span> add <span class="flag">.</span>
+
+<span class="cm"># 3. Guardar con un mensaje</span>
+<span class="kw">git</span> commit <span class="flag">-m</span> <span class="str">"primer commit"</span></pre>
+          </div>
+
+          <div class="callout">
+            <span class="icon">💡</span>
+            <div><strong>Truco mental:</strong> <code>git add</code> = seleccionar qué guardar &nbsp;·&nbsp; <code>git commit</code> = sacarle la foto.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Git vs GitHub -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-icon">🆚</div>
+          <div class="card-title">Git vs GitHub — no son lo mismo</div>
+          <div class="card-tag">Concepto clave</div>
+        </div>
+        <div class="card-body">
+          <div class="vs-grid">
+            <div class="vs-box vs-git">
+              <div class="vs-label">Git</div>
+              <div class="vs-icon">🖥️</div>
+              <div class="vs-desc">Un programa que vive en <strong>tu computadora</strong>. Guarda el historial de cambios localmente.</div>
+              <div class="vs-tag">Local</div>
+            </div>
+            <div class="vs-divider">≠</div>
+            <div class="vs-box vs-github">
+              <div class="vs-label">GitHub</div>
+              <div class="vs-icon">☁️</div>
+              <div class="vs-desc">Un sitio web donde puedes <strong>subir y compartir</strong> tu repositorio con otros.</div>
+              <div class="vs-tag">En internet</div>
+            </div>
+          </div>
+
+          <div class="callout" style="margin-top: 20px;">
+            <span class="icon">💡</span>
+            <div>
+              <strong>Dato importante:</strong> puedes hacer todos los commits que quieras <em>sin tener cuenta en GitHub</em>.
+              Git funciona 100% offline en tu máquina. GitHub solo entra cuando quieres compartir o hacer backup en la nube.
+            </div>
+          </div>
+
+          <div class="analogy" style="margin-top: 16px; margin-bottom: 0;">
+            <strong>Analogía:</strong> Git es como Word con "Control + Z" ilimitado guardado en tu PC. GitHub es como Google Drive — un lugar en internet donde guardas ese archivo para que otros lo vean.
+          </div>
+        </div>
+      </div>
+
+      <!-- 4. GitHub -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-icon">🌐</div>
+          <div class="card-title">Subir a GitHub</div>
+          <div class="card-tag">Online</div>
+        </div>
+        <div class="card-body">
+          <div class="flow-steps">
+            <div class="flow-step">
+              <div class="flow-num">1</div>
+              <div class="flow-content">
+                <div class="flow-label">Crear un repositorio en GitHub</div>
+                <div class="flow-sub">En github.com → botón "New repository".</div>
+              </div>
+            </div>
+            <div class="flow-step">
+              <div class="flow-num">2</div>
+              <div class="flow-content">
+                <div class="flow-label">Copiar la URL</div>
+                <div class="flow-sub">Se ve así: <code>https://github.com/tu-usuario/mi-proyecto.git</code></div>
+              </div>
+            </div>
+            <div class="flow-step">
+              <div class="flow-num">3</div>
+              <div class="flow-content">
+                <div class="flow-label">Conectar y subir</div>
+                <div class="flow-sub">Ejecuta los comandos de abajo.</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="code-block">
+            <div class="code-top">
+              <div class="code-dots"><span></span><span></span><span></span></div>
+              <span class="code-label">Git Bash</span>
+              <button class="copy-btn" data-code="git remote add origin URL&#10;git branch -M main&#10;git push -u origin main">Copiar</button>
+            </div>
+            <pre><span class="cm"># Conectar con GitHub (reemplaza URL)</span>
+<span class="kw">git</span> remote add origin <span class="str">URL</span>
+
+<span class="cm"># Nombrar la rama principal</span>
+<span class="kw">git</span> branch <span class="flag">-M</span> main
+
+<span class="cm"># Subir por primera vez</span>
+<span class="kw">git</span> push <span class="flag">-u</span> origin main</pre>
+          </div>
+        </div>
+      </div>
+
+      <!-- 5. Ejemplo completo -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-icon">🔥</div>
+          <div class="card-title">Ejemplo completo</div>
+          <div class="card-tag">Práctica</div>
+        </div>
+        <div class="card-body">
+          <p class="muted">Copia y ejecuta esto paso a paso. Cambia <code>URL</code> por la de tu repositorio.</p>
+          <div class="code-block">
+            <div class="code-top">
+              <div class="code-dots"><span></span><span></span><span></span></div>
+              <span class="code-label">Ejemplo completo · Git Bash</span>
+              <button class="copy-btn" data-code="mkdir mi-proyecto&#10;cd mi-proyecto&#10;echo &quot;Hola mundo&quot; > hola.txt&#10;git init&#10;git add .&#10;git commit -m &quot;primer commit&quot;&#10;git remote add origin URL&#10;git branch -M main&#10;git push -u origin main">Copiar</button>
+            </div>
+            <pre><span class="cm"># Crear y entrar a la carpeta</span>
+<span class="kw">mkdir</span> mi-proyecto
+<span class="kw">cd</span> mi-proyecto
+
+<span class="cm"># Crear un archivo de prueba</span>
+<span class="kw">echo</span> <span class="str">"Hola mundo"</span> > hola.txt
+
+<span class="cm"># Iniciar Git</span>
+<span class="kw">git</span> init
+<span class="kw">git</span> add <span class="flag">.</span>
+<span class="kw">git</span> commit <span class="flag">-m</span> <span class="str">"primer commit"</span>
+
+<span class="cm"># Subir a GitHub</span>
+<span class="kw">git</span> remote add origin <span class="str">URL</span>
+<span class="kw">git</span> branch <span class="flag">-M</span> main
+<span class="kw">git</span> push <span class="flag">-u</span> origin main</pre>
+          </div>
+        </div>
+      </div>
+
+      <!-- 6. Historial -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-icon">📜</div>
+          <div class="card-title">Ver el historial</div>
+          <div class="card-tag">Tip</div>
+        </div>
+        <div class="card-body">
+          <p class="muted">Muestra todos los commits guardados, con fecha y mensaje.</p>
+          <div class="code-block">
+            <div class="code-top">
+              <div class="code-dots"><span></span><span></span><span></span></div>
+              <span class="code-label">Git Bash</span>
+              <button class="copy-btn" data-code="git log">Copiar</button>
+            </div>
+            <pre><span class="kw">git</span> log</pre>
+          </div>
+          <div class="callout">
+            <span class="icon">⌨️</span>
+            <div>Presiona <strong>Q</strong> para salir del historial.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 7. No veremos hoy -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-icon">🚧</div>
+          <div class="card-title">Esto NO lo veremos hoy</div>
+          <div class="card-tag">Avanzado</div>
+        </div>
+        <div class="card-body">
+          <p class="muted">Estos temas existen, pero los dejamos para después:</p>
+          <div class="not-today-grid">
+            <div class="not-today-item"><span class="x">✕</span> Ramas (branches)</div>
+            <div class="not-today-item"><span class="x">✕</span> Merge</div>
+            <div class="not-today-item"><span class="x">✕</span> Conflictos</div>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /section-group -->
+
+    <div class="footer">
+      <p>Guarda esta página · Tu primer comando fue <code>git init</code> 🚀</p>
+    </div>
+  </div>
+
+  <script src="main.js"></script>
+</body>
+</html>
